@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Conexión Supabase - Servicios</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-vial"></i> Prueba Conexión Supabase</h1>
+            <p class="subtitle">Visualización de Servicios de Laboratorio</p>
+        </header>
+
+        <div class="config-section">
+            <h2><i class="fas fa-cog"></i> Configuración de Supabase</h2>
+            <div class="config-form">
+                <div class="input-group">
+                    <label for="supabaseUrl">URL de Supabase:</label>
+                    <input type="text" id="supabaseUrl" placeholder="https://tombooisxcgqdnvzqhpl.supabase.co">
+                </div>
+                <div class="input-group">
+                    <label for="supabaseKey">Clave Anónima (anon key):</label>
+                    <input type="text" id="supabaseKey" placeholder="sb_publishable_12_6ERTglvW7SkfjufPfDA_qq6JK6jw">
+                </div>
+                <div class="input-group">
+                    <label for="tableName">Nombre de la Tabla:</label>
+                    <input type="text" id="tableName" placeholder="servicios" value="servicios">
+                </div>
+                <button id="testConnectionBtn" class="btn primary">
+                    <i class="fas fa-plug"></i> Probar Conexión
+                </button>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <div id="connectionStatus" class="status offline">
+                <i class="fas fa-times-circle"></i> Sin conectar a Supabase
+            </div>
+        </div>
+
+        <div class="services-section">
+            <h2><i class="fas fa-list"></i> Servicios de Laboratorio</h2>
+            <div class="controls">
+                <button id="loadServicesBtn" class="btn secondary" disabled>
+                    <i class="fas fa-sync"></i> Cargar Servicios
+                </button>
+                <div class="counter">
+                    <span id="servicesCount">0</span> servicios encontrados
+                </div>
+            </div>
+            
+            <div id="servicesTableContainer" class="table-container">
+                <table id="servicesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicesTableBody">
+                        <!-- Los datos se cargarán aquí -->
+                    </tbody>
+                </table>
+                <div id="noDataMessage" class="no-data">
+                    <i class="fas fa-database"></i>
+                    <p>No hay datos para mostrar. Configura la conexión y carga los servicios.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3><i class="fas fa-info-circle"></i> Instrucciones:</h3>
+            <ol>
+                <li>Ingresa la URL y la clave anónima de tu proyecto Supabase (puedes encontrarlas en Settings > API)</li>
+                <li>Asegúrate de que el nombre de la tabla sea correcto (por defecto es "servicios")</li>
+                <li>Haz clic en "Probar Conexión" para verificar que los datos sean correctos</li>
+                <li>Si la conexión es exitosa, podrás cargar los servicios</li>
+            </ol>
+        </div>
+
+        <footer>
+            <p>Prueba de conexión Supabase - Laboratorio Defina Mayorga</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
